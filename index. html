@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess Radar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09111f;color:#f5f2e9;font-family:Arial,sans-serif}
+header{padding:22px;background:#111d30;border-bottom:1px solid #34445c}
+.logo{font-size:25px;font-weight:bold;color:#e5b957}
+main{max-width:950px;margin:auto;padding:25px}
+.hero{padding:35px 0}
+h1{font-size:42px}
+.gold{color:#e5b957}
+p{color:#aab5c5;line-height:1.6}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{padding:12px 16px;border:0;border-radius:8px;background:#253650;color:white;cursor:pointer}
+button.active,.primary{background:#e5b957;color:#101827;font-weight:bold}
+.card{background:#142238;border:1px solid #34445c;border-radius:14px;padding:20px;margin:12px 0}
+.panel{display:none}
+.panel.show{display:block}
+input{padding:13px;width:100%;max-width:450px;border-radius:8px;border:1px solid #52627a;background:#17243a;color:white;margin:10px 0}
+footer{text-align:center;padding:30px;color:#8998ac}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">♛ CHESS RADAR</div>
+</header>
+<main>
+<section class="hero">
+<p class="gold">SATRANÇ ANALİZ MERKEZİ</p>
+<h1>Oyununun <span class="gold">radarına</span> gir.</h1>
+<p>Maçlarını incele, gelişimini takip et ve yeni açılışlar öğren.</p>
+</section>
+<nav>
+<button class="active" onclick="show('home',this)">Ana Sayfa</button>
+<button onclick="show('tsf',this)">TSF Maçları</button>
+<button onclick="show('online',this)">Online Maçlar</button>
+<button onclick="show('profile',this)">Profil</button>
+</nav>
+<section id="home" class="panel show">
+<div class="card">
+<h2>♜ TSF Maçlarını İncele</h2>
+<p>TSF turnuva maçlarını oyuncu adına veya numarasına göre bul.</p>
+<button class="primary" onclick="show('tsf',document.querySelectorAll('nav button')[1])">Maçları bul</button>
+</div>
+<div class="card">
+<h2>♞ Online Maçlar</h2>
+<p>Lichess ve Chess.com maçlarını incele.</p>
+<button class="primary" onclick="show('online',document.querySelectorAll('nav button')[2])">Keşfet</button>
+</div>
+<div class="card">
+<h2>♙ Açılışları Öğren</h2>
+<p>Satranç açılışlarını ve temel fikirlerini öğren.</p>
+</div>
+<div class="card">
+<h2>Stockfish Analizi</h2>
+<p>Stockfish motoru henüz bağlanmadı. Sonraki aşamada eklenecek.</p>
+</div>
+</section>
+<section id="tsf" class="panel">
+<h2>TSF Maçlarını Ara</h2>
+<input placeholder="Oyuncu adı veya TSF numarası">
+<button class="primary">Ara</button>
+<p>TSF veri bağlantısı sonraki aşamada eklenecek.</p>
+</section>
+<section id="online" class="panel">
+<h2>Online Maçları Ara</h2>
+<input placeholder="Lichess veya Chess.com kullanıcı adı">
+<button class="primary">Ara</button>
+<p>Online maç bağlantıları sonraki aşamada eklenecek.</p>
+</section>
+<section id="profile" class="panel">
+<h2>Oyuncu Profili</h2>
+<p>ELO, maç geçmişi ve gelişim grafikleri burada olacak.</p>
+</section>
+</main>
+<footer>CHESS RADAR · Satranç gelişim merkezi</footer>
+<script>
+function show(id,button){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+</script>
+</body>
+</html>
+
+HTML
