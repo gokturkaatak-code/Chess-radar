@@ -97,6 +97,36 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))
 button.classList.add('active');
 }
 </script>
+  <script>
+let stockfish;
+
+function analyzeStockfish() {
+  const fen = document.getElementById("fenInput").value.trim();
+  const result = document.getElementById("stockfishResult");
+
+  if (!fen) {
+    result.textContent = "Lütfen FEN kodu gir.";
+    return;
+  }
+
+  result.textContent = "Motor başlatılıyor...";
+
+  const worker = new Worker(
+    "https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js"
+  );
+
+  worker.onmessage = function(event) {
+    if (event.data.startsWith("bestmove")) {
+      result.textContent = "Önerilen hamle: " + event.data;
+      worker.terminate();
+    }
+  };
+
+  worker.postMessage("uci");
+  worker.postMessage("position fen " + fen);
+  worker.postMessage("go depth 12");
+}
+                              </script>
 </body>
 </html>
 
