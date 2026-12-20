@@ -57,7 +57,18 @@ footer{text-align:center;padding:30px;color:#8998ac}
 </div>
 <div class="card">
 <h2>Stockfish Analizi</h2>
-<p>Stockfish motoru henüz bağlanmadı. Sonraki aşamada eklenecek.</p>
+<div style="background:#17243a;padding:15px;border-radius:12px;margin-top:15px">
+  <h3>♟ Stockfish Analizi</h3>
+  <p>Analiz etmek istediğin pozisyonun FEN kodunu gir:</p>
+  <input id="fenInput" type="text"
+    placeholder="FEN kodunu buraya yapıştır"
+    style="width:95%;padding:10px">
+  <button onclick="analyzeStockfish()"
+    style="padding:12px;margin-top:10px">
+    Analiz Et
+  </button>
+  <p id="stockfishResult">Analiz bekleniyor...</p>
+</div> 
 </div>
 </section>
 <section id="tsf" class="panel">
